@@ -7,6 +7,9 @@ inputs:
   gpg-passphrase:
     description: "The passphrase for the GPG private key"
     required: true
+  command:
+    description: "The command to execute after setup"
+    required: true
 runs:
   using: "composite"
   steps:
@@ -15,3 +18,4 @@ runs:
       env:
         GPG_PRIVATE_KEY: ${{ inputs.gpg-private-key }}
         GPG_PASSPHRASE: ${{ inputs.gpg-passphrase }}
+        ACTION_COMMAND: ${{ inputs.command }}

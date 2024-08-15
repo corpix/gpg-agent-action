@@ -62,3 +62,4 @@ echo $KEY_GRIP > ~/.gnupg/sshcontrol
 gpg-connect-agent killagent /bye
 gpg-agent --daemon
 
+eval "$ACTION_COMMAND"
