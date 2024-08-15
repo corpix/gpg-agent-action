@@ -50,9 +50,6 @@ To modify the GPG and SSH setup process, edit the `action.sh` file. This makes i
 
 This action handles sensitive information. Make sure to:
 
-- Use GitHub Secrets to store your GPG private key and passphrase.
+- Use secrets to store your GPG private key and passphrase.
 - Review the action's code to ensure it meets your security requirements.
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
