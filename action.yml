@@ -1,0 +1,17 @@
+name: "GPG and SSH Agent Setup"
+description: "Set up GPG and SSH agent with a custom pinentry program"
+inputs:
+  gpg-private-key:
+    description: "The GPG private key"
+    required: true
+  gpg-passphrase:
+    description: "The passphrase for the GPG private key"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Set up GPG and SSH
+      run: ${{ github.action_path }}/action.sh
+      env:
+        GPG_PRIVATE_KEY: ${{ inputs.gpg-private-key }}
+        GPG_PASSPHRASE: ${{ inputs.gpg-passphrase }}
