@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cat <<'EOF' > pinentry
+cat <<'EOF' > ~/pinentry
 #!/bin/bash
 escape() {
     local input="$1"
@@ -36,7 +36,7 @@ while IFS='\n' read -r line; do
     esac
 done
 EOF
-chmod 755 pinentry
+chmod 755 ~/pinentry
 mkdir -p ~/.gnupg
 chmod 700 ~/.gnupg
 cat <<EOF > ~/.gnupg/gpg.conf
