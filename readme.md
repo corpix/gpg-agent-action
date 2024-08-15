@@ -8,6 +8,7 @@ This Action sets up a GPG and SSH agent. It imports a GPG private key and config
 |------|-------------|----------|
 | `gpg-private-key` | The GPG private key | Yes |
 | `gpg-passphrase` | The passphrase for the GPG private key | Yes |
+| `command` | Shell expression to eval after environment is ready | Yes |
 
 ## Usage
 
@@ -19,6 +20,7 @@ To use this action in your workflow, add the following step:
   with:
     gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
     gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
+	command: ssh tatikoma.dev
 ```
 
 Make sure to set the `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` secrets in your repository settings.
@@ -32,19 +34,7 @@ The action runs a bash script (`action.sh`) that:
 3. Starts the GPG agent.
 4. Imports the provided GPG private key.
 5. Configures the GPG key for SSH use.
-
-## File Structure
-
-```
-gpg-agent-action/
-├── action.yml
-├── action.sh
-└── readme.md
-```
-
-## Customization
-
-To modify the GPG and SSH setup process, edit the `action.sh` file. This makes it easier to maintain and update the script as needed.
+6. Evals shell expression in this environment.
 
 ## Security
 
@@ -52,4 +42,3 @@ This action handles sensitive information. Make sure to:
 
 - Use secrets to store your GPG private key and passphrase.
 - Review the action's code to ensure it meets your security requirements.
-
