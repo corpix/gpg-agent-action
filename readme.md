@@ -97,6 +97,107 @@ uid                              Mirror Deploy (automated magic mirror deploymen
 sub   cv25519/0x7EC7623B75BE904E 2024-10-23 [E]
 ```
 
+## add A subkey
+
+```console
+ ~  λ  gpg --expert --edit-key 0x11329B7DAC7BAC39
+Secret key is available.
+
+sec  ed25519/0x11329B7DAC7BAC39
+     created: 2024-10-23  expires: never       usage: SC  
+     trust: ultimate      validity: ultimate
+ssb  cv25519/0x7EC7623B75BE904E
+     created: 2024-10-23  expires: never       usage: E   
+[ultimate] (1). Mirror Deploy (automated magic mirror deployments key) <git@tatikoma.dev>
+
+gpg> addkey
+Please select what kind of key you want:
+   (3) DSA (sign only)
+   (4) RSA (sign only)
+   (5) Elgamal (encrypt only)
+   (6) RSA (encrypt only)
+   (7) DSA (set your own capabilities)
+   (8) RSA (set your own capabilities)
+  (10) ECC (sign only)
+  (11) ECC (set your own capabilities)
+  (12) ECC (encrypt only)
+  (13) Existing key
+  (14) Existing key from card
+Your selection? 11
+
+Possible actions for this ECC key: Sign Authenticate 
+Current allowed actions: Sign 
+
+   (S) Toggle the sign capability
+   (A) Toggle the authenticate capability
+   (Q) Finished
+
+Your selection? A
+
+Possible actions for this ECC key: Sign Authenticate 
+Current allowed actions: Sign Authenticate 
+
+   (S) Toggle the sign capability
+   (A) Toggle the authenticate capability
+   (Q) Finished
+
+Your selection? A
+
+Possible actions for this ECC key: Sign Authenticate 
+Current allowed actions: Sign 
+
+   (S) Toggle the sign capability
+   (A) Toggle the authenticate capability
+   (Q) Finished
+
+Your selection? A
+
+Possible actions for this ECC key: Sign Authenticate 
+Current allowed actions: Sign Authenticate 
+
+   (S) Toggle the sign capability
+   (A) Toggle the authenticate capability
+   (Q) Finished
+
+Your selection? Q
+Please select which elliptic curve you want:
+   (1) Curve 25519 *default*
+   (2) Curve 448
+   (3) NIST P-256
+   (4) NIST P-384
+   (5) NIST P-521
+   (6) Brainpool P-256
+   (7) Brainpool P-384
+   (8) Brainpool P-512
+   (9) secp256k1
+Your selection? 1
+Please specify how long the key should be valid.
+         0 = key does not expire
+      <n>  = key expires in n days
+      <n>w = key expires in n weeks
+      <n>m = key expires in n months
+      <n>y = key expires in n years
+Key is valid for? (0) 0
+Key does not expire at all
+Is this correct? (y/N) y
+Really create? (y/N) y
+We need to generate a lot of random bytes. It is a good idea to perform
+some other action (type on the keyboard, move the mouse, utilize the
+disks) during the prime generation; this gives the random number
+generator a better chance to gain enough entropy.
+
+sec  ed25519/0x11329B7DAC7BAC39
+     created: 2024-10-23  expires: never       usage: SC  
+     trust: ultimate      validity: ultimate
+ssb  cv25519/0x7EC7623B75BE904E
+     created: 2024-10-23  expires: never       usage: E   
+ssb  ed25519/0x54BDD809C2BCC1BF
+     created: 2024-10-23  expires: never       usage: SA  
+[ultimate] (1). Mirror Deploy (automated magic mirror deployments key) <git@tatikoma.dev>
+
+gpg> save
+```
+
 ## export key
 
 ```console
