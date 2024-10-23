@@ -204,4 +204,7 @@ gpg> save
  ~  λ  gpg --armor --export-secret-keys 0x11329B7DAC7BAC39                                                
 -----BEGIN PGP PRIVATE KEY BLOCK-----
 ...
+
+ ~  λ  gpg --export-ssh-key 0x11329B7DAC7BAC39
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8GmMVaNlFMdxMunLYut3emaff5/5HiYxcRZ8kCfezj openpgp:0xC2BCC1BF
 ```
