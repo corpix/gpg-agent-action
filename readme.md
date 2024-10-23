@@ -96,3 +96,11 @@ pub   ed25519/0x11329B7DAC7BAC39 2024-10-23 [SC]
 uid                              Mirror Deploy (automated magic mirror deployments key) <git@tatikoma.dev>
 sub   cv25519/0x7EC7623B75BE904E 2024-10-23 [E]
 ```
+
+## export key
+
+```console
+ ~  λ  gpg --armor --export-secret-keys 0x11329B7DAC7BAC39                                                
+-----BEGIN PGP PRIVATE KEY BLOCK-----
+...
+```
